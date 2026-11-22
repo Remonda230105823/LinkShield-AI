@@ -31,10 +31,13 @@ LinkShield AI classifies URLs as legitimate or phishing based **exclusively on l
 
 | Stage | Role | Focus Area | Status | Deliverables |
 |---|---|---|---|---|
-| **Phase 1: Step 1** | **Person 1** | Dataset Research, EDA & Manifest | **Completed** | Problem statement, dataset card, manifest, initial EDA notebook and reports. |
-| **Phase 1: Step 2** | **Person 2** | Feature Engineering & Preprocessing | **Completed** | Cleaning pipeline, deduplication, train/test split, 25-feature extractor, preprocessor, 63 unit tests, leakage audit, feature dictionary, notebook 02. |
-| **Phase 1: Step 3** | **Person 3** | Baseline Model Development | **Completed** | Logistic Regression baseline (`src/train_baseline.py`), notebook 03, metrics JSON, confusion matrix, baseline notes, fitted Pipeline artifact, 10 unit tests, handover to Person 4. |
-| **Phase 1: Step 4** | **Person 4** | Integration, Business Metric, Report & Presentation | **Completed** | Business metric assumptions, requirement traceability, final report, Phase 1 presentation. |
+| **Phase 1: Step 1** | **Person 1 — Omar Abdelaziz** | Dataset Research, EDA & Manifest | **Completed** | Problem statement, dataset card, manifest, initial EDA notebook and reports. |
+| **Phase 1: Step 2** | **Person 2 — Kevin Wael** | Feature Engineering & Preprocessing | **Completed** | Cleaning pipeline, deduplication, train/test split, 25-feature extractor, preprocessor, 63 unit tests, leakage audit, feature dictionary, notebook 02. |
+| **Phase 1: Step 3** | **Person 3 — Seif Badreldin** | Baseline Model Development | **Completed** | Logistic Regression baseline (`src/train_baseline.py`), notebook 03, metrics JSON, confusion matrix, baseline notes, fitted Pipeline artifact, 10 unit tests, handover to Person 4. |
+| **Phase 1: Step 4** | **Person 4 — Remonda Louis** | Integration, Business Metric, Report & Presentation | **Completed** | GitHub repository, end-to-end notebook, business metric assumptions, requirement traceability, Phase 1 report, presentation, oral-defense questions, release checklist. |
+
+Who did what, and the commit-history note, are in `docs/contribution_log.md`.
+
 ---
 
 ## 4. Completed Work
@@ -73,8 +76,8 @@ LinkShield-AI/
 │
 ├── data/
 │   ├── raw/
-│   │   └── person1_raw_labeled_urls.csv    # Raw benchmark dataset (Git-excluded)
-│   ├── processed/
+│   │   └── person1_raw_labeled_urls.csv    # Created by notebook 01 (not on GitHub)
+│   ├── processed/                          # Created by notebook 02 (not on GitHub)
 │   │   ├── cleaned_urls.csv                # 235,356 cleaned & deduplicated URLs
 │   │   ├── train.csv                       # 188,284 training records (80%)
 │   │   └── test.csv                        # 47,072 testing records (20%)
@@ -89,15 +92,26 @@ LinkShield-AI/
 │   ├── dataset_card.md                     # Dataset documentation & provenance
 │   ├── problem_market_case.md              # SecOps business & problem context
 │   ├── feature_dictionary.md               # 25-feature dictionary & math formulas
+│   ├── phase1_proposal_one_page.md         # One-page proposal (customer, problem, metric, roles)
+│   ├── business_metric_assumptions.md      # Analyst-hours proxy and assumptions
+│   ├── phase1_requirement_traceability.md  # Requirement → owner → evidence → status
+│   ├── phase1_release_checklist.md         # Release checklist with evidence
+│   ├── oral_defense_questions.md           # Questions for each team member
+│   ├── contribution_log.md                 # Who did what
 │   └── handover/
 │       ├── person1_to_person2.md           # Person 1 handover notes
 │       ├── person2_to_person3.md           # Person 2 handover instructions
-│       └── person3_to_person4.md           # Person 3 handover to Person 4
+│       ├── person3_to_person4.md           # Person 3 handover to Person 4
+│       └── phase1_release.md               # Person 4 release handover to the team
 │
 ├── notebooks/
 │   ├── 01_data_audit_eda.ipynb             # Person 1 exploratory data analysis
-│   ├── 02_feature_pipeline.ipynb        # Person 2 feature engineering & verification
-│   └── 03_baseline_model.ipynb             # Person 3 Logistic Regression baseline
+│   ├── 02_feature_pipeline.ipynb           # Person 2 cleaning, features, split
+│   ├── 03_baseline_model.ipynb             # Person 3 Logistic Regression baseline
+│   └── LinkShield_Phase1_End_to_End.ipynb  # Person 4 complete run from UCI download
+│
+├── presentations/
+│   └── LinkShield_Phase1.pptx              # 10-minute Phase 1 talk
 │
 ├── reports/
 │   ├── eda_class_distribution.png          # Person 1 EDA chart
@@ -108,19 +122,20 @@ LinkShield-AI/
 │   ├── leakage_check.md                    # Person 2 leakage audit
 │   ├── phase1_baseline_metrics.json        # Person 3 measured baseline metrics
 │   ├── phase1_confusion_matrix.png         # Person 3 confusion matrix image
-│   └── phase1_baseline_notes.md            # Person 3 interpretation & limitations
+│   ├── phase1_baseline_notes.md            # Person 3 interpretation & limitations
+│   └── LinkShield_Phase1_Proposal_and_Baseline.md  # Phase 1 report
 │
 ├── src/
 │   ├── __init__.py
 │   ├── data_cleaning.py                    # Cleaning & normalization engine
-│   ├── features.py                         # URLFeatureExtractor transformer
+│   ├── url_features.py                     # URLFeatureExtractor transformer
 │   ├── preprocessing.py                    # build_preprocessor() ColumnTransformer
 │   └── train_baseline.py                   # Person 3 baseline training & evaluation
 │
 ├── tests/
 │   ├── __init__.py
 │   ├── test_data_cleaning.py               # Cleaning & normalization unit tests
-│   ├── test_url_features.py                    # Feature extractor & transformer unit tests
+│   ├── test_url_features.py                # Feature extractor & transformer unit tests
 │   └── test_train_baseline.py              # Baseline training & metric unit tests
 │
 ├── requirements.txt                        # Open-source Python dependencies
@@ -200,6 +215,57 @@ python -m src.train_baseline
 ```
 This verifies the modelling contract, fits the Pipeline on training data only, evaluates once on the held-out test set at threshold 0.50, and rewrites the metrics JSON, confusion-matrix image, baseline notes and the joblib artifact. `notebooks/03_baseline_model.ipynb` shows the same run step by step.
 
-## 10. Next Steps for Person 4
+## 10. Reproducing Phase 1 from a fresh clone
 
-See `docs/handover/person3_to_person4.md` for results, run instructions, limitations and the open items for integration, the business metric, the report and the Phase 1 talk.
+The dataset is not stored on GitHub. It is downloaded from UCI the first time.
+
+**Option A — one notebook.** Open `notebooks/LinkShield_Phase1_End_to_End.ipynb`
+and run all cells. It downloads the dataset, cleans it, splits it, trains and
+evaluates the baseline and prints the business metric. Its outputs go to a
+temporary folder; nothing in the repository is overwritten.
+
+**Option B — the three step notebooks, in this order:**
+
+1. `notebooks/01_data_audit_eda.ipynb` — downloads the dataset from UCI, writes
+   `data/raw/person1_raw_labeled_urls.csv` and the EDA charts.
+2. `notebooks/02_feature_pipeline.ipynb` — cleans, de-duplicates and splits;
+   writes `data/processed/cleaned_urls.csv`, `train.csv`, `test.csv`.
+3. `notebooks/03_baseline_model.ipynb` — trains and evaluates the baseline and
+   writes the metrics, confusion matrix, notes and model file.
+
+**In Google Colab:** open the notebook, add this cell at the very top and run
+all cells:
+
+```python
+!git clone https://github.com/Remonda230105823/LinkShield-AI.git
+%cd LinkShield-AI
+!pip install -q -r requirements.txt
+```
+
+With the repository cloned this way, the end-to-end notebook finds `src/`
+itself and does not ask for an `artifacts.zip` upload.
+
+## 11. Phase 1 Results (held-out test set, threshold 0.50)
+
+| | Predicted legitimate | Predicted phishing |
+|---|---:|---:|
+| **Actual legitimate** | 26,969 | 1 |
+| **Actual phishing** | 94 | 20,008 |
+
+Precision 0.99995 · Recall 0.99532 · F1 0.99763 · Accuracy 0.99798 (supplementary).
+Recall is the primary metric (missed phishing is the costly error); accuracy
+alone is not used.
+
+**Read this before quoting the score:** every legitimate URL in this dataset is
+a bare `https://www.<host>` home page, and a one-line rule with no machine
+learning already reaches F1 0.9885. The result is leak-free but mostly reflects
+the dataset, not real-world performance. Details: `reports/phase1_baseline_notes.md`
+and `reports/LinkShield_Phase1_Proposal_and_Baseline.md`.
+
+## 12. Limitations and Safety
+
+- Public benchmark, not bank traffic; scores will not transfer as they are.
+- URL text only — no page content, DNS, WHOIS or domain age.
+- Threshold and hyperparameters are not tuned in Phase 1.
+- URLs are inert text: nothing in this project opens, resolves or requests them.
+- The score should only prioritise human review, never block links on its own.

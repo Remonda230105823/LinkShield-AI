@@ -1,81 +1,50 @@
 # LinkShield-AI — Phase 1 Release Checklist
 
+Each ticked item names its evidence. Last updated 2026-11-18 after Person 3's
+fresh-clone check (see `docs/handover/phase1_release.md`, Section 9).
 
+## 1. Repository and documentation
+- [x] Repository structure follows handbook Section 6.2 — repository tree in `README.md`.
+- [x] README: problem, customer, dataset, licence, label mapping, features, algorithm, structure, Colab use, run order, results, limitations, safety — `README.md` §1–12.
+- [x] `requirements.txt` and `.gitignore` (raw and processed CSVs excluded) — repository root.
+- [x] Dataset card, manifest and data instructions — `docs/dataset_card.md`, `data/manifest.json`, `data/README.md`.
+- [x] Feature dictionary, including why domain age is excluded — `docs/feature_dictionary.md`.
+- [x] Problem and market case — `docs/problem_market_case.md`.
+- [x] Requirement traceability with owner, evidence, status and reviewer — `docs/phase1_requirement_traceability.md`.
+- [x] Business metric assumptions labelled illustrative — `docs/business_metric_assumptions.md`.
+- [x] Oral-defense questions for all four members — `docs/oral_defense_questions.md`.
+- [x] One-page proposal with customer, problem, success metric and team roles — `docs/phase1_proposal_one_page.md`.
+- [x] Contribution log with all four names and roles — `docs/contribution_log.md`.
 
-## 1. Repository and Documentation
-- [x] Project repository structure established.
-- [x] README.md prepared with project overview and usage instructions.
-- [x] requirements.txt prepared.
-- [x] .gitignore configured.
-- [x] Dataset documentation available.
-- [x] Feature dictionary available.
-- [x] Problem and market case documented.
-- [x] Phase 1 requirement traceability documented.
-- [x] Business metric assumptions documented.
+## 2. End-to-end integration
+- [x] End-to-end notebook downloads from UCI and reuses the source modules — `notebooks/LinkShield_Phase1_End_to_End.ipynb`.
+- [x] Step notebooks 01 → 02 → 03 run on a fresh clone (notebook 02 now writes the processed CSVs that are not on GitHub).
+- [x] Stratified 80/20 split, seed 42; contract checks pass; 0 URL overlap.
+- [x] Logistic Regression trained on training data only; evaluated once on the test set at threshold 0.50.
+- [x] Confusion matrix, precision, recall, F1 saved — `reports/phase1_baseline_metrics.json`, `reports/phase1_confusion_matrix.png`.
+- [x] Business metric computed from the measured confusion matrix.
 
+## 3. Testing and validation
+- [x] 76 unit tests pass (fresh clone, 2026-11-18).
+- [x] Fresh Google Colab run of the end-to-end notebook by Person 4 (2026-11-17).
+- [x] Fresh local clone run of all four notebooks by Person 3, who did not write the end-to-end notebook (2026-11-18) — same metrics.
+- [x] Fresh Google Colab run by Person 3 (Seif Badreldin), who did not write the notebook, on 2026-11-18: notebook opened from GitHub `main` (`45ee6ae`), repository cloned in the first cell, all cells run with no errors; TN 26,969 · FP 1 · FN 94 · TP 20,008, precision 0.999950, recall 0.995324, F1 0.997632 — identical to the local runs (handbook Task 7).
 
+## 4. Report and presentation
+- [x] Phase 1 report with the handbook sections, measured numbers only — `reports/LinkShield_Phase1_Proposal_and_Baseline.md`.
+- [x] Presentation with metrics, dataset caveat, leakage controls and Phase 2 plan with risks — `presentations/LinkShield_Phase1.pptx`.
+- [x] Model limitations and the dataset caveat stated in README, report, notes and slides.
+- [ ] Talk rehearsed and timed to 10 minutes with all four speakers.
+- [x] 10–15 page final report: correctly **not** claimed — it is a Phase 2 deliverable.
 
-## 2. End-to-End Integration
-- [x] Phase 1 end-to-end notebook created.
-- [x] Official UCI dataset download tested.
-- [x] Data cleaning integrated using existing source modules.
-- [x] Stratified 80/20 train/test split with random seed 42.
-- [x] Modelling contract verification passed.
-- [x] Five-fold cross-validation completed on training data.
-- [x] Logistic Regression baseline trained.
-- [x] Held-out test evaluation completed.
-- [x] Confusion matrix generated.
-- [x] Business metric calculations completed.
-- [x] Model coefficient analysis completed.
-- [x] Results saved successfully.
+## 5. Final release and handover
+- [ ] Every member confirms their row in `docs/contribution_log.md` and commits from their own GitHub account.
+- [ ] All four members review and approve the Phase 1 deliverables.
+- [ ] The 2026-11-18 fixes committed and pushed to GitHub.
+- [x] GitHub repository is public — https://github.com/Remonda230105823/LinkShield-AI (commit `45ee6ae` pushed 2026-11-17).
 
+## Release status
 
-
-## 3. Testing and Validation
-- [x] Existing project tests passed (76 tests).
-- [x] Requirements and dependency checks completed.
-- [x] Person 4 completed a fresh Google Colab runtime test.
-- [ ] Independent fresh-runtime reproduction by another teammate.
-- [x] Git working tree clean after notebook commit.
-
-
-
-## 4. Reports and Presentation
-- [x] Phase 1 proposal and baseline report prepared.
-- [x] Phase 1 presentation prepared.
-- [x] Business metric assumptions clearly identified as illustrative.
-- [x] Model limitations documented.
-- [ ] Final report length checked against the 10–15 page requirement.
-
-
-
-## 5. Final Release and Handover
-- [ ] Independent teammate verification completed.
-- [ ] All team members review and approve Phase 1 deliverables.
-- [ ] Final release files committed to Git.
-- [ ] Changes pushed to GitHub.
-- [x] GitHub repository URL added to the handover.
-
-
-
-**GitHub repository:** https://github.com/Remonda230105823/LinkShield-AI
-
-
-
-## Release Status
-
-
-
-Phase 1 deliverables have been prepared and the end-to-end notebook
-
-has passed Person 4's fresh Google Colab runtime test.
-
-
-
-The previously committed project version has been pushed to GitHub. The current handover updates are awaiting commit and push.
-
-
-
-The release is pending independent teammate reproduction, team approval,
-
-and final report length verification.
+**Ready for team review.** All Phase 1 technical requirements are met and
+verified from a fresh clone. Open before submission: commit and push the
+2026-11-18 fixes, each member's own commit, a timed rehearsal, and team approval.
