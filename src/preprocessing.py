@@ -17,7 +17,7 @@ it on the training data only, inside a scikit-learn Pipeline.
 Author: Person 2 (Feature Engineering & Preprocessing)
 """
 
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
@@ -37,7 +37,7 @@ NUMERICAL_FEATURES: List[str] = [f for f in FEATURE_NAMES if f != "tld"]
 CATEGORICAL_FEATURES: List[str] = ["tld"]
 
 
-def build_preprocessor() -> ColumnTransformer:
+def build_preprocessor(max_tld_categories: Optional[int] = None) -> ColumnTransformer:
     """
     Build and return a scikit-learn ``ColumnTransformer`` for preprocessing
     the features produced by ``URLFeatureExtractor``.
@@ -55,6 +55,14 @@ def build_preprocessor() -> ColumnTransformer:
         2. ``OneHotEncoder(handle_unknown="ignore", sparse_output=False)`` —
            one-hot-encodes the TLD.  Unknown TLDs seen only at prediction
            time produce an all-zero row for the TLD columns, which is safe.
+
+    Parameters
+    ----------
+    max_tld_categories : int, optional
+        Phase 2 option. Keep only the most frequent TLDs as their own
+        columns; rarer ones share one "infrequent" column. ``None`` (the
+        default) keeps every TLD, exactly as in Phase 1. Phase 2 uses 30 so
+        that tree models train on about 54 columns instead of about 580.
 
     Returns
     -------
@@ -87,6 +95,7 @@ def build_preprocessor() -> ColumnTransformer:
             handle_unknown="ignore",
             sparse_output=False,
             dtype=int,
+            max_categories=max_tld_categories,
         )),
     ])
 

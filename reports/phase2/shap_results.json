@@ -1,0 +1,487 @@
+{
+  "model": "HistGradientBoosting",
+  "threshold": 0.16,
+  "local": {
+    "phiusiil_test": {
+      "false_negatives": 202,
+      "false_positives": 21,
+      "false_negative": {
+        "url_defanged": "hxxps://www[.]aprocotci[.]org",
+        "phishing_score": 0.0029101752528887213,
+        "base_value": -0.8629799535758569,
+        "reasons": [
+          {
+            "feature": "has_https",
+            "value": 1,
+            "shap": -1.638172298048424,
+            "direction": "towards legitimate",
+            "text": "uses https = 1"
+          },
+          {
+            "feature": "has_www",
+            "value": 1,
+            "shap": -1.1712684181260111,
+            "direction": "towards legitimate",
+            "text": "host starts with www = 1"
+          },
+          {
+            "feature": "tld = org",
+            "value": "org",
+            "shap": -0.7838428362660167,
+            "direction": "towards legitimate",
+            "text": "top-level domain (org)"
+          },
+          {
+            "feature": "domain_length",
+            "value": 17,
+            "shap": -0.29144933277903456,
+            "direction": "towards legitimate",
+            "text": "hostname length = 17"
+          },
+          {
+            "feature": "url_entropy",
+            "value": 3.67,
+            "shap": -0.26761761791870103,
+            "direction": "towards legitimate",
+            "text": "character randomness (entropy) = 3.67"
+          }
+        ]
+      },
+      "false_positive": {
+        "url_defanged": "hxxps://www[.]maslo[.]top",
+        "phishing_score": 0.9273728188607764,
+        "base_value": -0.8629799535758569,
+        "reasons": [
+          {
+            "feature": "tld = top",
+            "value": "top",
+            "shap": 6.4455580784089355,
+            "direction": "towards phishing",
+            "text": "top-level domain (top)"
+          },
+          {
+            "feature": "has_https",
+            "value": 1,
+            "shap": -1.2496395613316824,
+            "direction": "towards legitimate",
+            "text": "uses https = 1"
+          },
+          {
+            "feature": "has_www",
+            "value": 1,
+            "shap": -0.9773710412154425,
+            "direction": "towards legitimate",
+            "text": "host starts with www = 1"
+          },
+          {
+            "feature": "num_digits",
+            "value": 0,
+            "shap": -0.23356372916619622,
+            "direction": "towards legitimate",
+            "text": "number of digits = 0"
+          },
+          {
+            "feature": "url_entropy",
+            "value": 3.46,
+            "shap": -0.23107778648416918,
+            "direction": "towards legitimate",
+            "text": "character randomness (entropy) = 3.46"
+          }
+        ]
+      }
+    },
+    "external_test": {
+      "false_negatives": 26,
+      "false_positives": 342,
+      "false_negative": {
+        "url_defanged": "hxxps://www[.]todosprodutos[.]com[.]br",
+        "phishing_score": 0.0061772698505676345,
+        "base_value": -0.8629799535758569,
+        "reasons": [
+          {
+            "feature": "has_https",
+            "value": 1,
+            "shap": -1.6598044709845634,
+            "direction": "towards legitimate",
+            "text": "uses https = 1"
+          },
+          {
+            "feature": "has_www",
+            "value": 1,
+            "shap": -1.6060452381868386,
+            "direction": "towards legitimate",
+            "text": "host starts with www = 1"
+          },
+          {
+            "feature": "num_digits",
+            "value": 0,
+            "shap": -0.30871377108480424,
+            "direction": "towards legitimate",
+            "text": "number of digits = 0"
+          },
+          {
+            "feature": "num_dots",
+            "value": 3,
+            "shap": 0.28905701674069356,
+            "direction": "towards phishing",
+            "text": "number of dots = 3"
+          },
+          {
+            "feature": "url_entropy",
+            "value": 3.69,
+            "shap": -0.24691787902118031,
+            "direction": "towards legitimate",
+            "text": "character randomness (entropy) = 3.69"
+          }
+        ]
+      },
+      "false_positive": {
+        "url_defanged": "hxxps://www[.]nextmillenniumcatalog[.]com/Responsive/ApplyStepOneNS[.]aspx?sfid=4&ns=wax-2&nscpa=1&crp=rh&oid=270&tid=f030c1da239a4706935f3a5ed135a2a4&aid=501783&c1=&c2=&c3=&email=&first=&last=&address=&zip=&hphone1=&hphone2=&hphone3=",
+        "phishing_score": 0.9967237644029833,
+        "base_value": -0.8629799535758569,
+        "reasons": [
+          {
+            "feature": "num_digits",
+            "value": 39,
+            "shap": 4.172833705127378,
+            "direction": "towards phishing",
+            "text": "number of digits = 39"
+          },
+          {
+            "feature": "path_length",
+            "value": 31,
+            "shap": 1.6582972561397487,
+            "direction": "towards phishing",
+            "text": "path length = 31"
+          },
+          {
+            "feature": "domain_length",
+            "value": 29,
+            "shap": 0.9249716446440864,
+            "direction": "towards phishing",
+            "text": "hostname length = 29"
+          },
+          {
+            "feature": "has_www",
+            "value": 1,
+            "shap": -0.8210897891020055,
+            "direction": "towards legitimate",
+            "text": "host starts with www = 1"
+          },
+          {
+            "feature": "url_length",
+            "value": 228,
+            "shap": 0.6413059481481815,
+            "direction": "towards phishing",
+            "text": "URL length = 228"
+          }
+        ]
+      }
+    }
+  },
+  "global_mean_abs_shap": [
+    {
+      "feature": "has_https",
+      "mean_abs_shap": 1.7409043103187538
+    },
+    {
+      "feature": "has_www",
+      "mean_abs_shap": 1.6312646504139947
+    },
+    {
+      "feature": "num_digits",
+      "mean_abs_shap": 0.6464594755281735
+    },
+    {
+      "feature": "path_length",
+      "mean_abs_shap": 0.5324751853546608
+    },
+    {
+      "feature": "domain_length",
+      "mean_abs_shap": 0.4937661216103743
+    },
+    {
+      "feature": "num_subdomains",
+      "mean_abs_shap": 0.23606343858439016
+    },
+    {
+      "feature": "num_slashes",
+      "mean_abs_shap": 0.223541296812363
+    },
+    {
+      "feature": "url_entropy",
+      "mean_abs_shap": 0.21243415769513882
+    },
+    {
+      "feature": "num_dots",
+      "mean_abs_shap": 0.20686139058079517
+    },
+    {
+      "feature": "num_special_chars",
+      "mean_abs_shap": 0.20433768719731307
+    },
+    {
+      "feature": "suspicious_keyword_count",
+      "mean_abs_shap": 0.16476160621201633
+    },
+    {
+      "feature": "num_hyphens",
+      "mean_abs_shap": 0.12992701300631304
+    },
+    {
+      "feature": "tld = com",
+      "mean_abs_shap": 0.1288619833884515
+    },
+    {
+      "feature": "url_length",
+      "mean_abs_shap": 0.12865080326039366
+    },
+    {
+      "feature": "tld = app",
+      "mean_abs_shap": 0.12198806485085101
+    }
+  ],
+  "missed_phishing_external": [
+    {
+      "url_defanged": "hxxps://www[.]perfectliker[.]net",
+      "phishing_score": 0.01028283346595143,
+      "top_reasons": [
+        "uses https = 1 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)",
+        "top-level domain (net) (towards phishing)"
+      ]
+    },
+    {
+      "url_defanged": "hxxps://www[.]diamondfire[.]guru/?sh",
+      "phishing_score": 0.03896671186505313,
+      "top_reasons": [
+        "host starts with www = 1 (towards legitimate)",
+        "uses https = 1 (towards legitimate)",
+        "path length = 1 (towards phishing)"
+      ]
+    },
+    {
+      "url_defanged": "hxxps://www[.]maseczki-wielorazowe[.]com",
+      "phishing_score": 0.01068436200715632,
+      "top_reasons": [
+        "uses https = 1 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)",
+        "number of digits = 0 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]formbuddy[.]com/cgi-bin/formdisp[.]pl?u=adminnet&f=mailcenter",
+      "phishing_score": 0.15083165498309115,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 20 (towards legitimate)",
+        "hostname length = 17 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://temynaandroid[.]somee[.]com/igri-android/igri-dlya-nokia-n8-symbian[.]html",
+      "phishing_score": 0.03728336956336697,
+      "top_reasons": [
+        "host starts with www = 0 (towards phishing)",
+        "number of hyphens = 5 (towards legitimate)",
+        "path length = 45 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]be-us-beautiful[.]ru/wp-content/languages/personal/HxProcess[.]php",
+      "phishing_score": 0.05696578817861102,
+      "top_reasons": [
+        "path length = 44 (towards legitimate)",
+        "uses https = 0 (towards phishing)",
+        "number of hyphens = 3 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]essaudio[.]cc/",
+      "phishing_score": 0.10202498184328991,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 1 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]imxprs[.]com/free/outlookwebaccessupgrade/outlookwebaccessupgrade",
+      "phishing_score": 0.0948824209819869,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 53 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]cheapcolumbusproperties[.]com/gdocmolee/",
+      "phishing_score": 0.12765847540688952,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 11 (towards legitimate)",
+        "hostname length = 31 (towards phishing)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]eawibp[.]org/themes/ow/auth/logon[.]aspx",
+      "phishing_score": 0.1503093363390983,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "top-level domain (org) (towards legitimate)",
+        "path length = 26 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]traveltastings[.]com/",
+      "phishing_score": 0.055012162361010614,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 1 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]formbuddy[.]com/cgi-bin/formdisp[.]pl?u=security=M&amp;f=verification",
+      "phishing_score": 0.13159305178802036,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 20 (towards legitimate)",
+        "hostname length = 17 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxps://www[.]daniel-treufeld[.]de/wp-includes/css/mtb2020/redirect[.]html",
+      "phishing_score": 0.14751826992383946,
+      "top_reasons": [
+        "host starts with www = 1 (towards legitimate)",
+        "number of slashes = 6 (towards phishing)",
+        "uses https = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]tasarrufvakti[.]com/https",
+      "phishing_score": 0.13006591651039276,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 6 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]skechersbuty[.]com/",
+      "phishing_score": 0.0385103650335676,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 1 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://fredwilliams[.]publishpath[.]com/system-adminstrator",
+      "phishing_score": 0.04452486013173927,
+      "top_reasons": [
+        "host starts with www = 0 (towards phishing)",
+        "number of digits = 0 (towards legitimate)",
+        "path length = 20 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]novinroyapolymer[.]com/",
+      "phishing_score": 0.1388051435521137,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 1 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://storage[.]googleapis[.]com/cftu6r8bigigi8[.]appspot[.]com/gtu%20fgb%20iug/gtfuygviy",
+      "phishing_score": 0.07336516309526375,
+      "top_reasons": [
+        "'%' signs = 2 (towards legitimate)",
+        "host starts with www = 0 (towards phishing)",
+        "path length = 53 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]mbtbuty[.]pl/",
+      "phishing_score": 0.12921639494011494,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 1 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]figoodies[.]com/espace_client/",
+      "phishing_score": 0.08946421131968908,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 15 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://physics[.]uctm[.]edu/ss/sites/default/files/styles/medium/pubilc/index[.]htm",
+      "phishing_score": 0.022954229365292685,
+      "top_reasons": [
+        "top-level domain (edu) (towards legitimate)",
+        "number of slashes = 10 (towards phishing)",
+        "uses https = 0 (towards phishing)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]addpoll[.]com/information/form/emergency-contact-information-form",
+      "phishing_score": 0.00802259003198153,
+      "top_reasons": [
+        "path length = 52 (towards legitimate)",
+        "uses https = 0 (towards phishing)",
+        "number of hyphens = 3 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]automoves-halifax[.]com/",
+      "phishing_score": 0.1470344370964965,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 1 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]neilmacqueen[.]com/wp-includes/images/emiratee[.]htm",
+      "phishing_score": 0.11584484898843762,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 32 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxps://www[.]todosprodutos[.]com[.]br",
+      "phishing_score": 0.0061772698505676345,
+      "top_reasons": [
+        "uses https = 1 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)",
+        "number of digits = 0 (towards legitimate)"
+      ]
+    },
+    {
+      "url_defanged": "hxxp://www[.]manuelenriquesalonyspa[.]com/filewords/",
+      "phishing_score": 0.09868290819296165,
+      "top_reasons": [
+        "uses https = 0 (towards phishing)",
+        "path length = 11 (towards legitimate)",
+        "host starts with www = 1 (towards legitimate)"
+      ]
+    }
+  ],
+  "missed_phishing_common_legit_pushes": {
+    "path_length": 21,
+    "has_www": 18,
+    "domain_length": 8,
+    "num_digits": 7,
+    "num_dots": 6
+  }
+}

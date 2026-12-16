@@ -47,3 +47,11 @@ dist/
 *.temp
 *.log
 data/processed/*.csv
+# ===== Phase 2 =====
+# External dataset: downloaded and rebuilt by `python -m src.external_data`
+data/external/raw/
+data/external/*.csv
+# Large intermediate models: rebuilt by `python -m src.train_models`
+# (the final model in artifacts/ is small and is NOT ignored: it must be committed
+#  with the Phase 2 work, because the demo loads it)
+reports/phase2/model_*.joblib

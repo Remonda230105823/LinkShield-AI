@@ -1,0 +1,299 @@
+{
+  "phiusiil_test": {
+    "Phase1 baseline (LR)": {
+      "threshold": 0.5,
+      "final_model": false,
+      "by_transform": {
+        "original": {
+          "recall": 0.9953238483732962,
+          "mean_score": 0.9955300666780964
+        },
+        "add_https_www": {
+          "recall": 0.6317281862501244,
+          "mean_score": 0.6369195766606256
+        },
+        "lengthen_path": {
+          "recall": 1.0,
+          "mean_score": 1.0
+        },
+        "percent_encode": {
+          "recall": 0.9953238483732962,
+          "mean_score": 0.9955304973470305
+        },
+        "subdomain_pad": {
+          "recall": 1.0,
+          "mean_score": 0.9999999908984432
+        },
+        "bare_landing": {
+          "recall": 0.9825390508407124,
+          "mean_score": 0.9828480546472435
+        },
+        "combined": {
+          "recall": 0.21833648393194707,
+          "mean_score": 0.23085368930729602
+        }
+      },
+      "worst_transform": "combined"
+    },
+    "LogisticRegression": {
+      "threshold": 0.19,
+      "final_model": false,
+      "by_transform": {
+        "original": {
+          "recall": 0.9777634066262063,
+          "mean_score": 0.7109296744336243
+        },
+        "add_https_www": {
+          "recall": 0.6322256491891354,
+          "mean_score": 0.4386230762406274
+        },
+        "lengthen_path": {
+          "recall": 0.9742314197592279,
+          "mean_score": 0.6849062627183401
+        },
+        "percent_encode": {
+          "recall": 0.9349318475773555,
+          "mean_score": 0.6540938137160074
+        },
+        "subdomain_pad": {
+          "recall": 0.9999502537060989,
+          "mean_score": 0.9988950216967901
+        },
+        "bare_landing": {
+          "recall": 0.9742314197592279,
+          "mean_score": 0.6687643628926973
+        },
+        "combined": {
+          "recall": 0.5565117898716546,
+          "mean_score": 0.37306223100625263
+        }
+      },
+      "worst_transform": "combined"
+    },
+    "RandomForest": {
+      "threshold": 0.25,
+      "final_model": false,
+      "by_transform": {
+        "original": {
+          "recall": 0.992836533678241,
+          "mean_score": 0.9493503578150009
+        },
+        "add_https_www": {
+          "recall": 0.6505820316386429,
+          "mean_score": 0.5329883851869495
+        },
+        "lengthen_path": {
+          "recall": 0.998557357476868,
+          "mean_score": 0.7749817286611012
+        },
+        "percent_encode": {
+          "recall": 0.993333996617252,
+          "mean_score": 0.9325876378791503
+        },
+        "subdomain_pad": {
+          "recall": 1.0,
+          "mean_score": 0.9930569205225461
+        },
+        "bare_landing": {
+          "recall": 0.981892349019998,
+          "mean_score": 0.9189849921653404
+        },
+        "combined": {
+          "recall": 0.3792657447020197,
+          "mean_score": 0.2602543859115272
+        }
+      },
+      "worst_transform": "combined"
+    },
+    "HistGradientBoosting": {
+      "threshold": 0.16,
+      "final_model": true,
+      "by_transform": {
+        "original": {
+          "recall": 0.9899512486319769,
+          "mean_score": 0.9515733394533105
+        },
+        "add_https_www": {
+          "recall": 0.6271017809173216,
+          "mean_score": 0.5139661886046364
+        },
+        "lengthen_path": {
+          "recall": 0.9688090737240076,
+          "mean_score": 0.7868781065505014
+        },
+        "percent_encode": {
+          "recall": 0.9899015023380758,
+          "mean_score": 0.9483044883173988
+        },
+        "subdomain_pad": {
+          "recall": 1.0,
+          "mean_score": 0.9983059020266059
+        },
+        "bare_landing": {
+          "recall": 0.9797532583822505,
+          "mean_score": 0.9239161270015441
+        },
+        "combined": {
+          "recall": 0.36797333598646903,
+          "mean_score": 0.27564315948915186
+        }
+      },
+      "worst_transform": "combined"
+    }
+  },
+  "external_test": {
+    "Phase1 baseline (LR)": {
+      "threshold": 0.5,
+      "final_model": false,
+      "by_transform": {
+        "original": {
+          "recall": 0.9973544973544973,
+          "mean_score": 0.9973708123037289
+        },
+        "add_https_www": {
+          "recall": 0.95326278659612,
+          "mean_score": 0.955077898142521
+        },
+        "lengthen_path": {
+          "recall": 1.0,
+          "mean_score": 1.0
+        },
+        "percent_encode": {
+          "recall": 0.9973544973544973,
+          "mean_score": 0.9973709969344555
+        },
+        "subdomain_pad": {
+          "recall": 1.0,
+          "mean_score": 0.9999999964261987
+        },
+        "bare_landing": {
+          "recall": 0.9585537918871252,
+          "mean_score": 0.957768513668286
+        },
+        "combined": {
+          "recall": 0.14638447971781304,
+          "mean_score": 0.1581404596420083
+        }
+      },
+      "worst_transform": "combined"
+    },
+    "LogisticRegression": {
+      "threshold": 0.19,
+      "final_model": false,
+      "by_transform": {
+        "original": {
+          "recall": 0.9876543209876543,
+          "mean_score": 0.838358510256898
+        },
+        "add_https_www": {
+          "recall": 0.7663139329805997,
+          "mean_score": 0.5129538108566103
+        },
+        "lengthen_path": {
+          "recall": 0.9814814814814815,
+          "mean_score": 0.8162882194353408
+        },
+        "percent_encode": {
+          "recall": 0.8615520282186949,
+          "mean_score": 0.6521508923204727
+        },
+        "subdomain_pad": {
+          "recall": 1.0,
+          "mean_score": 0.9978122375447258
+        },
+        "bare_landing": {
+          "recall": 0.9620811287477954,
+          "mean_score": 0.697978590458184
+        },
+        "combined": {
+          "recall": 0.42239858906525574,
+          "mean_score": 0.2825444760495716
+        }
+      },
+      "worst_transform": "combined"
+    },
+    "RandomForest": {
+      "threshold": 0.25,
+      "final_model": false,
+      "by_transform": {
+        "original": {
+          "recall": 0.9902998236331569,
+          "mean_score": 0.893331435518037
+        },
+        "add_https_www": {
+          "recall": 0.9294532627865961,
+          "mean_score": 0.7541117872263872
+        },
+        "lengthen_path": {
+          "recall": 0.9991181657848325,
+          "mean_score": 0.8832867790157268
+        },
+        "percent_encode": {
+          "recall": 0.9938271604938271,
+          "mean_score": 0.8382759108424522
+        },
+        "subdomain_pad": {
+          "recall": 1.0,
+          "mean_score": 0.9897978381194636
+        },
+        "bare_landing": {
+          "recall": 0.9153439153439153,
+          "mean_score": 0.8109320976601637
+        },
+        "combined": {
+          "recall": 0.25308641975308643,
+          "mean_score": 0.18603268369471487
+        }
+      },
+      "worst_transform": "combined"
+    },
+    "HistGradientBoosting": {
+      "threshold": 0.16,
+      "final_model": true,
+      "by_transform": {
+        "original": {
+          "recall": 0.9770723104056437,
+          "mean_score": 0.896549778507721
+        },
+        "add_https_www": {
+          "recall": 0.8985890652557319,
+          "mean_score": 0.7285644899419793
+        },
+        "lengthen_path": {
+          "recall": 0.9929453262786596,
+          "mean_score": 0.9150581043452833
+        },
+        "percent_encode": {
+          "recall": 0.9832451499118166,
+          "mean_score": 0.8757409179465496
+        },
+        "subdomain_pad": {
+          "recall": 1.0,
+          "mean_score": 0.9987328933757076
+        },
+        "bare_landing": {
+          "recall": 0.8932980599647267,
+          "mean_score": 0.7690442172717329
+        },
+        "combined": {
+          "recall": 0.23368606701940034,
+          "mean_score": 0.18222267045580132
+        }
+      },
+      "worst_transform": "combined"
+    }
+  },
+  "_counts": {
+    "phiusiil_test": 20102,
+    "external_test": 1134
+  },
+  "_examples": {
+    "original": "http://cartetitolare-it.www1.biz/portaleTitolares15/",
+    "add_https_www": "https://www.cartetitolare-it.www1.biz/portaleTitolares15/",
+    "lengthen_path": "http://cartetitolare-it.www1.biz/portaleTitolares15/en/help-center/articles/getting-started/index.html",
+    "percent_encode": "http://cartetitolare-it.www1.biz/%70%6F%72%74%61%6C%65%54%69%74%6F%6C%61%72%65%7315/",
+    "subdomain_pad": "http://secure.account.service.cartetitolare-it.www1.biz/portaleTitolares15/",
+    "bare_landing": "http://cartetitolare-it.www1.biz",
+    "combined": "https://www.cartetitolare-it.www1.biz"
+  }
+}

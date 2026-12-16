@@ -81,37 +81,58 @@ LinkShield-AI/
 │   │   ├── cleaned_urls.csv                # 235,356 cleaned & deduplicated URLs
 │   │   ├── train.csv                       # 188,284 training records (80%)
 │   │   └── test.csv                        # 47,072 testing records (20%)
+│   ├── external/                           # Phase 2, created by `python -m src.external_data` (not on GitHub)
+│   │   ├── raw/                            # The two downloaded parquet files (Hannousse & Yahiouche 2021)
+│   │   ├── cleaned_urls.csv                # 11,384 cleaned URLs, PhiUSIIL overlap removed
+│   │   ├── train.csv                       # 9,107 training records (80%)
+│   │   └── test.csv                        # 2,277 held-out test records (20%)
 │   ├── README.md                           # How to obtain and rebuild the data
 │   └── manifest.json                       # Person 1 dataset manifest
 │
+├── app/
+│   └── streamlit_app.py                    # Phase 2 demo (Person 4)
+│
 ├── artifacts/
 │   ├── split_manifest.json                 # Person 2 split sizes, seed, class counts
-│   └── linkshield_logreg_baseline.joblib   # Fitted baseline Pipeline (Person 3)
+│   ├── linkshield_logreg_baseline.joblib   # Fitted baseline Pipeline (Person 3)
+│   ├── linkshield_final_model.joblib       # Phase 2 final Pipeline used by the demo (Person 3)
+│   └── linkshield_final_model.json         # Its model name, threshold (0.16) and package versions
 │
 ├── docs/
 │   ├── dataset_card.md                     # Dataset documentation & provenance
+│   ├── dataset_card_external.md            # Phase 2 external dataset card (Person 1)
 │   ├── problem_market_case.md              # SecOps business & problem context
 │   ├── feature_dictionary.md               # 25-feature dictionary & math formulas
 │   ├── phase1_proposal_one_page.md         # One-page proposal (customer, problem, metric, roles)
 │   ├── business_metric_assumptions.md      # Analyst-hours proxy and assumptions
 │   ├── phase1_requirement_traceability.md  # Requirement → owner → evidence → status
 │   ├── phase1_release_checklist.md         # Release checklist with evidence
+│   ├── phase2_requirement_traceability.md  # Phase 2 requirement → owner → evidence → status
+│   ├── phase2_release_checklist.md         # Phase 2 release checklist and open actions
 │   ├── oral_defense_questions.md           # Questions for each team member
+│   ├── oral_defense_questions_phase2.md    # Phase 2 oral questions
 │   ├── contribution_log.md                 # Who did what
 │   └── handover/
 │       ├── person1_to_person2.md           # Person 1 handover notes
 │       ├── person2_to_person3.md           # Person 2 handover instructions
 │       ├── person3_to_person4.md           # Person 3 handover to Person 4
-│       └── phase1_release.md               # Person 4 release handover to the team
+│       ├── phase1_release.md               # Person 4 release handover to the team
+│       └── phase2_handovers.md             # Phase 2 handover of every member
 │
 ├── notebooks/
 │   ├── 01_data_audit_eda.ipynb             # Person 1 exploratory data analysis
 │   ├── 02_feature_pipeline.ipynb           # Person 2 cleaning, features, split
 │   ├── 03_baseline_model.ipynb             # Person 3 Logistic Regression baseline
-│   └── LinkShield_Phase1_End_to_End.ipynb  # Person 4 complete run from UCI download
+│   ├── 04_external_data_drift.ipynb        # Phase 2, Person 1: external data and drift test
+│   ├── 05_explainability_robustness.ipynb  # Phase 2, Person 2: SHAP and evasion test
+│   ├── 06_model_comparison.ipynb           # Phase 2, Person 3: tuning, comparison, threshold
+│   ├── LinkShield_Phase1_End_to_End.ipynb  # Person 4 complete run from UCI download
+│   └── LinkShield_Phase2_End_to_End.ipynb  # Person 4 complete Phase 2 run
 │
 ├── presentations/
-│   └── LinkShield_Phase1.pptx              # 10-minute Phase 1 talk
+│   ├── LinkShield_Phase1.pptx              # 10-minute Phase 1 talk
+│   ├── LinkShield_Phase2.pptx              # 10-minute Phase 2 talk
+│   └── build_phase2_deck.py                # Builds the Phase 2 deck from the saved results
 │
 ├── reports/
 │   ├── eda_class_distribution.png          # Person 1 EDA chart
@@ -123,20 +144,33 @@ LinkShield-AI/
 │   ├── phase1_baseline_metrics.json        # Person 3 measured baseline metrics
 │   ├── phase1_confusion_matrix.png         # Person 3 confusion matrix image
 │   ├── phase1_baseline_notes.md            # Person 3 interpretation & limitations
-│   └── LinkShield_Phase1_Proposal_and_Baseline.md  # Phase 1 report
+│   ├── LinkShield_Phase1_Proposal_and_Baseline.md  # Phase 1 report
+│   ├── external_data_summary.json          # Phase 2 external dataset counts, licence, SHA-256
+│   ├── LinkShield_AI_Final_Report.docx     # Phase 2 final report (built by build_final_report.py)
+│   ├── LinkShield_AI_Final_Report.pdf      # The same report as PDF (exported from Word)
+│   ├── build_final_report.py               # Builds the report from the saved results
+│   └── phase2/                             # Phase 2 results: model_results.json, model_comparison.csv,
+│                                           # drift/shap/robustness JSON, all figures, demo screenshots;
+│                                           # model_*.joblib are rebuilt by train_models (not on GitHub)
 │
 ├── src/
 │   ├── __init__.py
 │   ├── data_cleaning.py                    # Cleaning & normalization engine
 │   ├── url_features.py                     # URLFeatureExtractor transformer
 │   ├── preprocessing.py                    # build_preprocessor() ColumnTransformer
-│   └── train_baseline.py                   # Person 3 baseline training & evaluation
+│   ├── train_baseline.py                   # Person 3 baseline training & evaluation
+│   ├── external_data.py                    # Phase 2, Person 1: external dataset
+│   ├── drift.py                            # Phase 2, Person 1: drift test
+│   ├── train_models.py                     # Phase 2, Person 3: three tuned models, threshold, final model
+│   ├── explain.py                          # Phase 2, Person 2: SHAP and explain_url()
+│   └── robustness.py                       # Phase 2, Person 2: evasion test
 │
 ├── tests/
 │   ├── __init__.py
 │   ├── test_data_cleaning.py               # Cleaning & normalization unit tests
 │   ├── test_url_features.py                # Feature extractor & transformer unit tests
-│   └── test_train_baseline.py              # Baseline training & metric unit tests
+│   ├── test_train_baseline.py              # Baseline training & metric unit tests
+│   └── test_phase2.py                      # Phase 2 unit tests (all four members)
 │
 ├── requirements.txt                        # Open-source Python dependencies
 ├── .gitignore                              # Git exclusion rules
@@ -169,7 +203,9 @@ Execute the automated test suite using `pytest`:
 ```bash
 pytest tests/ -v
 ```
-All **76 tests** should pass (66 for cleaning and features, 10 for the baseline), verifying schema compliance, normalization invariants, URL edge cases (empty strings, IP hosts, missing schemes, long payloads), and unknown TLD handling.
+The suite has **92 tests**: 66 for cleaning and features, 10 for the baseline, and 16 for Phase 2
+(`tests/test_phase2.py`). Three Phase 2 tests need `streamlit` and `shap` installed, and two of them skip
+themselves until the final model exists in `artifacts/`. The tests verify schema compliance, normalization invariants, URL edge cases (empty strings, IP hosts, missing schemes, long payloads), and unknown TLD handling.
 
 ---
 
@@ -266,6 +302,61 @@ and `reports/LinkShield_Phase1_Proposal_and_Baseline.md`.
 
 - Public benchmark, not bank traffic; scores will not transfer as they are.
 - URL text only — no page content, DNS, WHOIS or domain age.
-- Threshold and hyperparameters are not tuned in Phase 1.
+- Threshold and hyperparameters are not tuned in Phase 1 (Phase 2 tunes both; its threshold of 0.16 rests on an assumed 10:1 cost of a miss versus a false alarm).
 - URLs are inert text: nothing in this project opens, resolves or requests them.
 - The score should only prioritise human review, never block links on its own.
+- Phase 2: a phishing link disguised as a bare `https://www.` home page still evades every URL-only model (final model recall 0.23 on such rewrites).
+- Phase 2: on the realistic external test set the final model raises 342 false alarms on 1,143 legitimate URLs (about 30%); on the PhiUSIIL test set it is slightly below the Phase 1 baseline (F1 0.9944 vs 0.9976; 202 vs 94 missed phishing URLs).
+- Phase 2: the external dataset is small (11,384 URLs) and dates from about 2021.
+
+## 13. Phase 2 — Final System
+
+Phase 2 adds realistic data, three tuned models, a business-cost threshold, SHAP explanations, drift and evasion tests, and a demo. Full write-up: `reports/LinkShield_AI_Final_Report.docx`.
+
+| | PhiUSIIL test | External test (realistic URLs) |
+|---|---|---|
+| Phase 1 baseline (Logistic Regression, 0.50) | F1 0.998 | F1 0.665 |
+| Final model (HistGradientBoosting, threshold 0.16) | F1 0.994 | **F1 0.858** |
+
+- **External data (Person 1):** Hannousse & Yahiouche (2021), CC BY 4.0 — `src/external_data.py`, `docs/dataset_card_external.md`.
+- **Models (Person 3):** Logistic Regression, Random Forest, HistGradientBoosting, tuned by 5-fold CV on training data only; threshold minimises FN×10 + FP×1 (assumption) — `src/train_models.py`.
+- **Drift (Person 1):** PhiUSIIL-only models fall to F1 0.66 on realistic URLs — `src/drift.py`.
+- **SHAP and evasion (Person 2):** `src/explain.py`, `src/robustness.py`. A phishing link disguised as a bare `https://www.` home page still evades every URL-only model.
+- **Demo (Person 4):** `streamlit run app/streamlit_app.py` — paste a URL to get a risk score, a verdict and the top three reasons. The URL is never opened.
+
+### Reproduce Phase 2
+
+```bash
+pip install -r requirements.txt
+python -m src.external_data
+python -m src.train_models
+python -m src.drift
+python -m src.explain
+python -m src.robustness
+streamlit run app/streamlit_app.py
+```
+
+Or run `notebooks/LinkShield_Phase2_End_to_End.ipynb` (about 15–25 minutes). PhiUSIIL's processed files must exist first (notebooks 01–02, or the end-to-end notebook builds them). In Google Colab the notebook clones the GitHub branch named in `REPO_BRANCH` (default `main`) and stops with a clear message if the Phase 2 files are not there: **the Phase 2 work must be committed and pushed to GitHub before a fresh Colab run can work.** A fresh Colab run has not been verified yet.
+
+Python 3.12 was used. `requirements.txt` pins the exact versions recorded when the final model was saved (scikit-learn 1.8.0, pandas 3.0.2, numpy 2.4.4); the saved model should be loaded with that scikit-learn version.
+
+### Running the demo
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+The demo needs `artifacts/linkshield_final_model.joblib` and `artifacts/linkshield_final_model.json` (created by `python -m src.train_models`; they are not ignored by `.gitignore` and must be committed with the Phase 2 work). If they are missing, the app says so and stops.
+
+- **Score one URL:** paste an `http://` or `https://` URL (a scheme-less address such as `example.com/login` is also accepted). The app shows the risk score, the verdict at threshold 0.16 and the top three SHAP reasons. Defanged URLs (`hxxp://`, `[.]`), other schemes (`mailto:`, `javascript:`, `ftp://`), spaces and malformed hosts are rejected with a message; nothing is changed or opened.
+- **Score a CSV:** upload a UTF-8 CSV with a header row and a column named exactly `url` (other columns are ignored; at most 5,000 rows are scored). Every input row comes back, in the same order, with `row`, `url`, `status` (`scored`, `missing: empty cell` or `invalid: <reason>`), `phishing_score` and `verdict` (`phishing`, `legitimate` or `not scored`). Empty or invalid rows are reported, never scored or dropped. Results can be downloaded as CSV.
+- **Unseen test URLs:** scores a random sample of the external held-out test set and compares the verdicts with the true labels. It needs `data/external/test.csv`, which is not stored on GitHub: run `python -m src.external_data` once (it needs `data/processed/cleaned_urls.csv` and downloads the two public dataset files if `data/external/raw/` is empty). Without it, this tab shows that instruction and the other tabs still work.
+
+`python -m src.robustness` also needs `reports/phase2/model_*.joblib`, which are not stored on GitHub; run `python -m src.train_models` first.
+
+| Notebook | Owner | What it shows |
+|---|---|---|
+| `04_external_data_drift.ipynb` | Omar | External data, EDA, drift test |
+| `05_explainability_robustness.ipynb` | Kevin | SHAP (global, FN, FP, missed phishing), evasion test |
+| `06_model_comparison.ipynb` | Seif | Tuning, comparison table, threshold, confusion matrices, business metric |
+| `LinkShield_Phase2_End_to_End.ipynb` | Remonda | Everything above in order, plus the demo function |

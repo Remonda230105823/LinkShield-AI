@@ -1,0 +1,63 @@
+{
+  "dataset": "Web page phishing detection (Hannousse & Yahiouche, 2021)",
+  "citation": "Hannousse, A. & Yahiouche, S. (2021). Web page phishing detection [Dataset]. Mendeley Data, V3. https://doi.org/10.17632/c2gw7fy2j4.3",
+  "licence": "CC BY 4.0",
+  "source": "Hugging Face mirror pirocheto/phishing-url (data/train.parquet, data/test.parquet)",
+  "raw_sha256": {
+    "hy2021_train.parquet": "79a776a41e7f5c8a51d24ec6802284887fbdee296c5e09e8d881fc6c4852cc43",
+    "hy2021_test.parquet": "8131f6e48b58136dac0222b419104d19d7d47938483d0a458403113750222a07"
+  },
+  "columns_used": [
+    "url",
+    "status"
+  ],
+  "label_mapping": {
+    "phishing": 1,
+    "legitimate": 0
+  },
+  "raw_rows": 11430,
+  "raw_class_counts": {
+    "legitimate_0": 5715,
+    "phishing_1": 5715
+  },
+  "cleaning": {
+    "duplicates_removed": 2,
+    "quarantined_conflicting": 0,
+    "removed_overlap_with_phiusiil": 44
+  },
+  "final_rows": 11384,
+  "split": {
+    "method": "stratified 80/20",
+    "seed": 42,
+    "train_rows": 9107,
+    "test_rows": 2277,
+    "train_phishing_share": 0.4981882068738333,
+    "test_phishing_share": 0.4980237154150198
+  },
+  "url_shape_comparison": {
+    "external_legitimate": {
+      "https": 0.44477507439173813,
+      "www": 0.667775249431122,
+      "path_beyond_slash": 0.6133380010502363,
+      "mean_length": 47.39051286539471
+    },
+    "external_phishing": {
+      "https": 0.3345089049550344,
+      "www": 0.2061364838652795,
+      "path_beyond_slash": 0.8044436607300299,
+      "mean_length": 75.09310527243872
+    },
+    "phiusiil_legitimate": {
+      "https": 1.0,
+      "www": 1.0,
+      "path_beyond_slash": 0.0,
+      "mean_length": 27.228609566184648
+    },
+    "phiusiil_phishing": {
+      "https": 0.48629932541340815,
+      "www": 0.41506974707977634,
+      "path_beyond_slash": 0.27132708495015223,
+      "mean_length": 46.21751935207848
+    }
+  }
+}
